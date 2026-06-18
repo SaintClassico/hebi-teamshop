@@ -1,0 +1,121 @@
+function doGet(e) {
+  const action = e && e.parameter && e.parameter.action;
+
+  if (action === "products") {
+    return getProducts_();
+  }
+
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: "ok" }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function getProducts_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName("Artikel");
+  const values = sheet.getDataRange().getValues();
+  const headers = values.shift();
+
+  const products = values
+    .filter(row => row[0])
+    .map(row => {
+      const obj = {};
+      headers.forEach((h, i) => obj[h] = row[i]);
+
+      return {
+        id: obj.Artikel_ID,
+        active: obj.Aktiv,
+        category: obj.Kategorie,
+        name: obj.Artikelname,
+        color: obj.Farbe,
+        code: obj.Nike_Farbcode,
+        price: obj.Preis,
+        required: obj.Pflicht_Erstausstattung,
+        sizes: obj.Größen,
+        front: obj.Frontbild || ("images/" + String(obj.Artikel_ID).toLowerCase() + "-front.jpg"),
+        back: obj.Rückbild || ("images/" + String(obj.Artikel_ID).toLowerCase() + "-back.jpg"),
+        description: obj.Beschreibung || ""
+      };
+    });
+
+  return ContentService
+    .createTextOutput(JSON.stringify({ products: products }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function ensureHeaders_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+  const ordersSheet = ss.getSheetByName("Bestellungen");
+  const orderHeaders = [
+    "Bestell_ID", "Datum", "Spieler_ID", "Name", "Mannschaft", "Bestelltyp",
+    "Initialen", "Zahlungsart", "Gesamtbetrag", "Zahlungsstatus", "Bestellstatus",
+    "Kommentar", "EMail", "Telefon", "PlayerKey"
+  ];
+  const currentOrderHeaders = ordersSheet.getRange(1, 1, 1, orderHeaders.length).getValues()[0];
+  orderHeaders.forEach((h, i) => {
+    if (!currentOrderHeaders[i]) ordersSheet.getRange(1, i + 1).setValue(h);
+  });
+
+  const itemsSheet = ss.getSheetByName("Bestellpositionen");
+  const itemHeaders = [
+    "Position_ID", "Bestell_ID", "Name", "Mannschaft", "EMail", "Telefon", "Initialen",
+    "Zahlungsart", "Artikel_ID", "Artikelname", "Größe", "Menge", "Einzelpreis",
+    "Gesamtpreis", "PlayerKey"
+  ];
+  itemsSheet.getRange(1, 1, 1, itemHeaders.length).setValues([itemHeaders]);
+}
+
+function doPost(e) {
+  ensureHeaders_();
+
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ordersSheet = ss.getSheetByName("Bestellungen");
+  const itemsSheet = ss.getSheetByName("Bestellpositionen");
+
+  const data = JSON.parse(e.postData.contents);
+  const orderId = "B-" + new Date().getTime();
+  const fullName = data.firstName + " " + data.lastName;
+
+  ordersSheet.appendRow([
+    orderId,
+    new Date(),
+    "",
+    fullName,
+    data.team,
+    data.orderType,
+    data.initials,
+    data.payment,
+    data.total,
+    "Offen",
+    "Eingegangen",
+    data.comment || "",
+    data.email || "",
+    data.phone || "",
+    data.playerKey || ""
+  ]);
+
+  data.items.forEach(function(item, index) {
+    itemsSheet.appendRow([
+      orderId + "-" + (index + 1),
+      orderId,
+      fullName,
+      data.team,
+      data.email || "",
+      data.phone || "",
+      data.initials || "",
+      data.payment || "",
+      item.productId,
+      item.name + " " + item.color,
+      item.size,
+      item.qty,
+      item.price,
+      item.lineTotal,
+      data.playerKey || ""
+    ]);
+  });
+
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: "success", orderId: orderId }))
+    .setMimeType(ContentService.MimeType.JSON);
+}

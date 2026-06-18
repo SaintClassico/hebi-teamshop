@@ -1,0 +1,298 @@
+[
+  {
+    "id": "A001",
+    "active": "Ja",
+    "category": "Pflichtartikel",
+    "name": "Nike Park 26 Trainingsshirt",
+    "color": "Grün",
+    "code": "F302",
+    "price": 25.0,
+    "required": true,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "front": "images/a001-front.jpg",
+    "back": "images/a001-back.jpg",
+    "description": "Pflichtartikel für die Erstausstattung."
+  },
+  {
+    "id": "A002",
+    "active": "Ja",
+    "category": "Pflichtartikel",
+    "name": "Nike Park 26 Drill Top Sweatshirt",
+    "color": "Grün",
+    "code": "F302",
+    "price": 36.5,
+    "required": true,
+    "sizes": [
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "front": "images/a002-front.jpg",
+    "back": "images/a002-back.jpg",
+    "description": "Pflichtartikel für die Erstausstattung."
+  },
+  {
+    "id": "A003",
+    "active": "Ja",
+    "category": "Training",
+    "name": "Nike Park 26 Trainingsshirt",
+    "color": "Schwarz",
+    "code": "F010",
+    "price": 28.5,
+    "required": false,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "front": "images/a003-front.jpg",
+    "back": "images/a003-back.jpg",
+    "description": "Optionaler Trainingsartikel."
+  },
+  {
+    "id": "A004",
+    "active": "Ja",
+    "category": "Training",
+    "name": "Nike Park 26 Drill Top Sweatshirt",
+    "color": "Schwarz",
+    "code": "F010",
+    "price": 36.5,
+    "required": false,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "front": "images/a004-front.jpg",
+    "back": "images/a004-back.jpg",
+    "description": "Optionaler Trainingsartikel."
+  },
+  {
+    "id": "A005",
+    "active": "Ja",
+    "category": "Oberteile",
+    "name": "Nike Park 26 Trainingsjacke",
+    "color": "Grün",
+    "code": "F302",
+    "price": 37.5,
+    "required": false,
+    "sizes": [
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "front": "images/a005-front.jpg",
+    "back": "images/a005-back.jpg",
+    "description": "Teamwear-Oberteil."
+  },
+  {
+    "id": "A006",
+    "active": "Ja",
+    "category": "Oberteile",
+    "name": "Nike Park 26 Polo",
+    "color": "Grün",
+    "code": "F302",
+    "price": 30.0,
+    "required": false,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "front": "images/a006-front.jpg",
+    "back": "images/a006-back.jpg",
+    "description": "Polo aus der Teamwear-Kollektion."
+  },
+  {
+    "id": "A007",
+    "active": "Ja",
+    "category": "Oberteile",
+    "name": "Nike Park 26 Polo",
+    "color": "Schwarz",
+    "code": "F010",
+    "price": 30.0,
+    "required": false,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "front": "images/a007-front.jpg",
+    "back": "images/a007-back.jpg",
+    "description": "Polo aus der Teamwear-Kollektion."
+  },
+  {
+    "id": "A008",
+    "active": "Ja",
+    "category": "Oberteile",
+    "name": "Nike Park 26 Polo Baumwolle",
+    "color": "Weiß",
+    "code": "F100",
+    "price": 36.5,
+    "required": false,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "front": "images/a008-front.jpg",
+    "back": "images/a008-back.jpg",
+    "description": "Baumwoll-Polo aus der Teamwear-Kollektion."
+  },
+  {
+    "id": "A009",
+    "active": "Ja",
+    "category": "Oberteile",
+    "name": "Nike Park 26 Polo Baumwolle",
+    "color": "Schwarz",
+    "code": "F010",
+    "price": 41.5,
+    "required": false,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "front": "images/a009-front.jpg",
+    "back": "images/a009-back.jpg",
+    "description": "Baumwoll-Polo aus der Teamwear-Kollektion."
+  },
+  {
+    "id": "A010",
+    "active": "Ja",
+    "category": "Regenbekleidung",
+    "name": "Nike Park 26 Regenjacke",
+    "color": "Grün",
+    "code": "F302",
+    "price": 40.5,
+    "required": false,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "front": "images/a010-front.jpg",
+    "back": "images/a010-back.jpg",
+    "description": "Regenjacke für Training und Spieltag."
+  },
+  {
+    "id": "A011",
+    "active": "Ja",
+    "category": "Regenbekleidung",
+    "name": "Nike Park 26 Regenjacke",
+    "color": "Schwarz",
+    "code": "F010",
+    "price": 40.5,
+    "required": false,
+    "sizes": [
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "front": "images/a011-front.jpg",
+    "back": "images/a011-back.jpg",
+    "description": "Regenjacke für Training und Spieltag."
+  },
+  {
+    "id": "A012",
+    "active": "Ja",
+    "category": "Training",
+    "name": "Nike Park First Layer Top Langarm",
+    "color": "Grün",
+    "code": "F302",
+    "price": 21.5,
+    "required": false,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "front": "images/a012-front.jpg",
+    "back": "images/a012-back.jpg",
+    "description": "Langarm-First-Layer für kalte Trainingstage."
+  },
+  {
+    "id": "A013",
+    "active": "Ja",
+    "category": "Jacken",
+    "name": "Nike Park 26 Winterjacke",
+    "color": "Schwarz",
+    "code": "F010",
+    "price": 93.5,
+    "required": false,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "front": "images/a013-front.jpg",
+    "back": "images/a013-back.jpg",
+    "description": "Warme Winterjacke."
+  },
+  {
+    "id": "A014",
+    "active": "Ja",
+    "category": "Hosen & Shorts",
+    "name": "Nike Park 26 Short",
+    "color": "Schwarz",
+    "code": "F010",
+    "price": 29.0,
+    "required": false,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "front": "images/a014-front.jpg",
+    "back": "images/a014-back.jpg",
+    "description": "Short mit Vereinslogo und Initialen."
+  },
+  {
+    "id": "A015",
+    "active": "Ja",
+    "category": "Hosen & Shorts",
+    "name": "Nike Park 26 Trainingshose",
+    "color": "Schwarz",
+    "code": "F010",
+    "price": 37.0,
+    "required": false,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "front": "images/a015-front.jpg",
+    "back": "images/a015-back.jpg",
+    "description": "Trainingshose mit Vereinslogo und Initialen."
+  }
+]

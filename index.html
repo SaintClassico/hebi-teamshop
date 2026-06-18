@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpVgg Hebertshausen Teamshop</title>
+  <link rel="stylesheet" href="styles.css?v=19">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <img class="club-logo" src="images/logo-white.png" alt="SpVgg Hebertshausen Logo">
+    <div>
+      <div class="club-name">SpVgg Hebertshausen</div>
+      <h1>Teamshop</h1>
+      <p>Erstausstattung und Nachbestellungen für die Nike Park 26 Kollektion.</p>
+      <div class="hero-features">
+        <div><span class="feature-icon">⚽</span><strong>MEIN VEREIN</strong><small>Mein Team!</small></div>
+        <div><span class="feature-icon">👕</span><strong>TEAMWEAR</strong><small>Nike Park 26</small></div>
+        <div><span class="feature-icon">💚</span><strong>HEBI</strong><small>Gemeinsam stark</small></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="top-grid">
+    <div class="panel">
+      <h2>1. Bestellart auswählen</h2>
+      <div class="order-cards">
+        <label class="order-card selected">
+          <input type="radio" name="orderType" value="Erstausstattung" checked>
+          <span class="check">✓</span>
+          <span class="icon">👕</span>
+          <strong>Erstausstattung</strong>
+          <small>Trainingsshirt Grün und Drill Top Grün sind Pflichtartikel.</small>
+        </label>
+        <label class="order-card">
+          <input type="radio" name="orderType" value="Nachbestellung">
+          <span class="check">○</span>
+          <span class="icon">🛍️</span>
+          <strong>Nachbestellung</strong>
+          <small>Wähle frei aus allen verfügbaren Artikeln.</small>
+        </label>
+      </div>
+    </div>
+
+    <div class="panel player-panel">
+      <h2>2. Spielerdaten</h2>
+      <div class="grid-form">
+        <label>Vorname <b>*</b><input id="firstName" placeholder="Max"></label>
+        <label>Nachname <b>*</b><input id="lastName" placeholder="Mustermann"></label>
+        <label>Mannschaft <b>*</b><select id="team">
+  <option value="">Bitte auswählen</option>
+  <option>Herren 1</option>
+  <option>Herren 2</option>
+  <option>Herren 3</option>
+  <option>Trainer</option>
+  <option>Sonstige</option>
+</select></label>
+        <label>E-Mail <b>*</b><input id="email" type="email" placeholder="max.mustermann@example.de"></label>
+        <label>Handy <span>(optional)</span><input id="phone" placeholder="0171 1234567"></label>
+        <label>Initialen (max. 3 Zeichen) <b>*</b><input id="initials" maxlength="3" placeholder="MM"><small class="field-note">Diese Initialen werden auf die Artikel gedruckt.</small></label>
+      </div>
+    </div>
+  </section>
+
+  <section id="requiredSection" class="panel required-panel">
+    <div>
+      <h2>Pflichtartikel Erstausstattung</h2>
+      <p>Diese beiden Artikel müssen bei der Erstausstattung mitbestellt werden. Bitte wähle beide Pflichtartikel selbst aus.</p>
+    </div>
+    <div id="requiredProducts" class="required-products"></div>
+  </section>
+
+  <section class="content-grid">
+    <div class="panel products-panel">
+      <div class="product-head">
+        <div>
+          <h2>3. Artikel auswählen</h2>
+          <p id="priceSourceInfo" class="muted">Preise werden geladen …</p>
+        </div>
+      </div>
+      <div id="categoryFilter" class="chips"></div>
+      <div id="products" class="products"></div>
+    </div>
+
+    <aside class="cart panel">
+      <h2>🛒 Warenkorb</h2>
+      <div id="cartCount" class="cart-count">0 Artikel</div>
+      <div class="total">Gesamt: <span id="total">0,00 €</span></div>
+      <div id="cartItems" class="cart-items"></div>
+
+      <div class="checkout-section">
+        <h3>Zahlungsart <b>*</b></h3>
+        <label class="payment-option"><input type="radio" name="payment" value="PayPal" checked><span>PayPal</span></label>
+        <label class="payment-option"><input type="radio" name="payment" value="Überweisung"><span>Überweisung</span></label>
+        <label class="payment-option"><input type="radio" name="payment" value="Bar"><span>Barzahlung</span></label>
+      </div>
+
+      <textarea id="comment" placeholder="Deine Anmerkung zur Bestellung"></textarea>
+      <button id="submitOrder">✈ Bestellung absenden</button>
+      <p class="secure">🔒 Deine Daten werden sicher übertragen.</p>
+      <p id="message"></p>
+    </aside>
+  </section>
+</main>
+
+
+<div id="mobileCartBar" class="mobile-cart-bar hidden" onclick="openMobileCart()">
+  <div>
+    <strong>🛒 Warenkorb</strong>
+    <span id="mobileCartCount">0 Artikel</span>
+  </div>
+  <div id="mobileCartTotal">0,00 €</div>
+</div>
+
+<div id="mobileCartDrawer" class="mobile-cart-drawer hidden">
+  <div class="drawer-backdrop" onclick="closeMobileCart()"></div>
+  <div class="drawer-panel">
+    <button class="drawer-close" onclick="closeMobileCart()">×</button>
+    <h2>🛒 Warenkorb</h2>
+    <div id="mobileCartItems"></div>
+    <div class="mobile-drawer-total">Gesamt: <span id="mobileDrawerTotal">0,00 €</span></div>
+    
+<div class="mobile-checkout-section">
+  <h3>Zahlungsart *</h3>
+  <label class="payment-option"><input type="radio" name="mobilePayment" value="PayPal" checked><span>PayPal</span></label>
+  <label class="payment-option"><input type="radio" name="mobilePayment" value="Überweisung"><span>Überweisung</span></label>
+  <label class="payment-option"><input type="radio" name="mobilePayment" value="Bar"><span>Barzahlung</span></label>
+  <textarea id="mobileComment" placeholder="Deine Anmerkung zur Bestellung"></textarea>
+  <button class="drawer-submit" onclick="submitMobileOrder()">Bestellung absenden</button>
+  <p id="mobileMessage" class="mobile-message"></p>
+</div>
+
+  </div>
+</div>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div class="modal-images">
+      <div><h4>Frontansicht</h4><img id="modalFront"></div>
+      <div><h4>Rückansicht</h4><img id="modalBack"></div>
+    </div>
+    <div class="modal-info">
+      <span id="modalBadge" class="badge hidden">PFLICHTARTIKEL</span>
+      <h2 id="modalTitle"></h2>
+      <p id="modalMeta"></p>
+      <ul class="feature-list">
+        <li>Vereinslogo</li>
+        <li>Rückenbeschriftung</li>
+        <li>Initialen</li>
+      </ul>
+      <p id="modalDescription"></p>
+      <div id="modalPrice" class="price big"></div>
+      <label>Größe auswählen<select id="modalSize"></select></label>
+      <label>Menge<input id="modalQty" type="number" min="1" value="1"></label>
+      <button id="modalAdd">🛒 In den Warenkorb</button>
+    </div>
+  </div>
+</div>
+
+
+<div id="confirmation" class="confirmation hidden">
+  <div class="confirmation-card">
+    <div class="confirmation-icon">✓</div>
+    <h2>Bestellung erfolgreich gesendet</h2>
+    <p>Deine Bestellung wurde im Teamshop erfasst.</p>
+    <div id="confirmationDetails" class="confirmation-details"></div>
+    <button onclick="closeConfirmation()">Schließen</button>
+  </div>
+</div>
+
+<footer>
+  <div>🛡️ SpVgg Hebertshausen 1920 e.V.</div>
+  <div>✉️ jugendleitung@spvgg-hebertshausen.de</div>
+  <div>🌐 www.spvgg-hebertshausen.de</div>
+  <div class="footer-note">Preise aktuell laut Tabelle. Änderungen vorbehalten. Druck/Finalpreise können noch angepasst werden.</div>
+</footer>
+
+<script src="app.js?v=19"></script>
+</body>
+</html>
